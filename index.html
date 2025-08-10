@@ -235,7 +235,8 @@ button {
         iframeCountValue.textContent = this.value;
       });
       async function checkExtensionURL(url) {
-        try {
+        return true;
+        /*try {
           const response = await fetch(url);
           if (response.ok) {
             return true;
@@ -244,18 +245,18 @@ button {
           }
         } catch (error) {
           return false;
-        }
+        }*/
       }
       async function populateSelectOptions() {
         const selectElement = document.getElementById("iframeSelect");
         const extensions = {
-          "test blocker": "chrome-extension://aoabjfoanlljmgnohepbkimcekolejjn/128.png",
-          "Google Classroom GOG": "chrome-extension://haldlgldplgnggkjaafhelgiaglafanh/youtube_injection.js",
-          "DanTDM Second": "chrome-extension://ddfbkhpmcdbciejenfcolaaiebnjcbfc/background/assets/pages/default-blocked.html",
-          "classroom.cloud Student": "chrome-extension://mpkdoimpgkhjcicmhmlmgboelebflpla/_locales/lt/messages.json",
+          "Google Maps": "chrome-extension://aoabjfoanlljmgnohepbkimcekolejjn/128.png",
+          "Google Drawings": "chrome-extension://haldlgldplgnggkjaafhelgiaglafanh/youtube_injection.js",
+          "Gemini": "chrome-extension://ddfbkhpmcdbciejenfcolaaiebnjcbfc/background/assets/pages/default-blocked.html",
+          "Google Slides": "chrome-extension://mpkdoimpgkhjcicmhmlmgboelebflpla/_locales/lt/messages.json",
           "Google Docs": "chrome-extension://ifinpabiejbjobcphhaomiifjibpkjlf/background/assets/pages/default-blocked.html",
           "Youtube": "chrome-extension://hdkhipcaiggfgggkafecamfkefogbjjd/dashboard.html#1p-filters.html",
-          "Google Classroom": "chrome-extension://ddoicmjgiijnfdlmceohgdlmfnboaeca/manifest.json"
+          "Google Classroom": "chrome-extension://ddoicmjgiijnfdlmceohgdlmfnboaeca/onboarding.js"
         };
         let hasSupportedExtensions = false;
         for (const [name, url] of Object.entries(extensions)) {
